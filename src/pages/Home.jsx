@@ -26,19 +26,19 @@ const Home = () => {
         <img
           src="/images/hero-slider.jpg"
           alt="Flambo Island Cuisine & Bar"
-          className="w-full h-56 object-cover"
+          className="w-full h-44 object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#220c05]/92 via-[#220c05]/45 to-black/15" />
 
-        <div className="absolute inset-x-0 bottom-0 p-4">
-          <span className="inline-block rounded-full bg-[#ed2433] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white shadow">
+        <div className="absolute inset-x-0 bottom-0 p-3.5">
+          <span className="inline-block rounded-full bg-[#ed2433] px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-white shadow">
             Island Cuisine &amp; Bar
           </span>
-          <h2 className="mt-2 font-display text-[22px] leading-tight text-white drop-shadow">
+          <h2 className="mt-1.5 font-display text-[18px] leading-tight text-white drop-shadow">
             {RESTAURANT_INFO.tagline}
           </h2>
 
-          <div className="mt-3 flex items-center gap-2">
+          <div className="mt-2.5 flex items-center gap-2">
             <button
               type="button"
               onClick={() => navigate('/menu')}

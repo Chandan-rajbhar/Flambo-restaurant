@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { ArrowLeft, Leaf, Minus, Plus, ShoppingBag } from 'lucide-react';
+import { ArrowLeft, CreditCard, Leaf, Minus, Plus, ShoppingBag } from 'lucide-react';
 import { MENU_ITEMS } from '../data/menuData';
 import { useCart } from '../hooks/useCart';
 import { formatPrice } from '../utils/helpers';
@@ -40,6 +40,25 @@ const FoodDetails = () => {
   const handleAddToCart = () => {
     addItem(item, quantity);
     navigate('/cart');
+  };
+
+  const handleProceedToPayment = () => {
+    navigate('/checkout', {
+      state: {
+        isDirectBuy: true,
+        items: [
+          {
+            id: item.id,
+            name: item.name,
+            price: item.price,
+            image: item.image,
+            dietary: item.dietary || [],
+            quantity,
+          },
+        ],
+        subtotal: item.price * quantity,
+      },
+    });
   };
 
   return (
@@ -130,16 +149,25 @@ const FoodDetails = () => {
             </div>
           </div>
 
-          <button
-            type="button"
-            onClick={handleAddToCart}
-            className="w-full flex items-center justify-center gap-2 rounded-full bg-[#ed2433] hover:bg-[#d41e2c] py-3.5 px-6 text-sm font-bold text-white shadow-lg shadow-[#ed2433]/25 active:scale-98 transition"
-          >
-            <ShoppingBag className="w-4 h-4" />
-            <span>
-              Add to Cart • {formatPrice(item.price * quantity)}
-            </span>
-          </button>
+          <div className="space-y-2.5">
+            <button
+              type="button"
+              onClick={handleAddToCart}
+              className="w-full flex items-center justify-center gap-2 rounded-full bg-[#ed2433] hover:bg-[#d41e2c] py-3.5 px-6 text-sm font-bold text-white shadow-lg shadow-[#ed2433]/25 active:scale-98 transition cursor-pointer"
+            >
+              <ShoppingBag className="w-4 h-4" />
+              <span>Add to Cart</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={handleProceedToPayment}
+              className="w-full flex items-center justify-center gap-2 rounded-full bg-[#571600] hover:bg-[#431100] py-3.5 px-6 text-sm font-bold text-white shadow-md active:scale-98 transition cursor-pointer"
+            >
+              <CreditCard className="w-4 h-4" />
+              <span>Proceed to Payment</span>
+            </button>
+          </div>
         </div>
       </div>
     </div>

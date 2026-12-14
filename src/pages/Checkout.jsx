@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { ShoppingBag } from 'lucide-react';
 import { useCart } from '../hooks/useCart';
 import { useAuth } from '../hooks/useAuth';
@@ -11,8 +11,14 @@ import {
 
 const Checkout = () => {
   const navigate = useNavigate();
-  const { items, subtotal } = useCart();
+  const location = useLocation();
+  const { items: cartItems, subtotal: cartSubtotal } = useCart();
   const { user } = useAuth();
+
+  const directState = location.state;
+  const items = directState?.items || cartItems;
+  const subtotal = directState?.subtotal ?? cartSubtotal;
+  const isDirectBuy = Boolean(directState?.isDirectBuy);
 
   const [form, setForm] = useState({
     name: user?.name || '',
@@ -62,6 +68,7 @@ const Checkout = () => {
         customer: form,
         items,
         subtotal,
+        isDirectBuy,
       },
     });
   };

@@ -123,7 +123,9 @@ const Payment = () => {
     };
     setConfirmed(completedOrder);
     addOrder(completedOrder);
-    clearCart();
+    if (!orderState.isDirectBuy) {
+      clearCart();
+    }
   };
 
   if (confirmed) {
