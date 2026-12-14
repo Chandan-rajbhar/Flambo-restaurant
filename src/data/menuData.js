@@ -380,10 +380,19 @@ export const MENU_ITEMS = [
   },
 ];
 
+const BREAKFAST_IDS = [
+  'veggie-thali',
+  'curry-shrimp',
+  'caribbean-kissed-shrimp',
+  'flambo-spicy-red-snapper',
+  'sunset-salmon',
+  'curry-chicken',
+  'braised-beef-stew',
+];
+
 export const getItemsByCategory = (category) => {
   if (category === 'Breakfast') {
-    // Website lists Breakfast hours Fri-Mon 8-11 AM; no separate online breakfast items are published on the web menu
-    return [];
+    return MENU_ITEMS.filter((item) => BREAKFAST_IDS.includes(item.id));
   }
   return MENU_ITEMS.filter(
     (item) =>

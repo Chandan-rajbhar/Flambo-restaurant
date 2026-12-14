@@ -38,21 +38,21 @@ const Home = () => {
             {RESTAURANT_INFO.tagline}
           </h2>
 
-          <div className="mt-3.5 flex items-center gap-2.5">
+          <div className="mt-3 flex items-center gap-2">
             <button
               type="button"
               onClick={() => navigate('/menu')}
-              className="flex-1 flex items-center justify-center gap-1.5 rounded-full bg-[#ed2433] hover:bg-[#d41e2c] py-2.5 px-4 text-xs font-bold text-white shadow-lg active:scale-95 transition"
+              className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#ed2433] hover:bg-[#d41e2c] py-1.5 px-3.5 text-[11px] font-bold text-white shadow-md active:scale-95 transition cursor-pointer"
             >
-              <UtensilsCrossed className="w-3.5 h-3.5" />
+              <UtensilsCrossed className="w-3 h-3" />
               <span>Explore Menu</span>
             </button>
             <button
               type="button"
               onClick={() => navigate('/reservations')}
-              className="flex-1 flex items-center justify-center gap-1.5 rounded-full bg-white/95 hover:bg-white py-2.5 px-4 text-xs font-bold text-[#571600] shadow-lg active:scale-95 transition"
+              className="inline-flex items-center justify-center gap-1.5 rounded-full bg-white/95 hover:bg-white py-1.5 px-3.5 text-[11px] font-bold text-[#571600] shadow-md active:scale-95 transition cursor-pointer"
             >
-              <CalendarDays className="w-3.5 h-3.5 text-[#ed2433]" />
+              <CalendarDays className="w-3 h-3 text-[#ed2433]" />
               <span>Reserve a Table</span>
             </button>
           </div>
