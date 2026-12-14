@@ -32,6 +32,8 @@ import Notifications from './pages/Notifications';
 import Payment from './pages/Payment';
 import Orders from './pages/Orders';
 import OrderDetails from './pages/OrderDetails';
+import MyReservations from './pages/MyReservations';
+import ReservationDetails from './pages/ReservationDetails';
 
 let hasShownSplashOnLoad = false;
 
@@ -66,6 +68,11 @@ const AppRoutes = () => {
         <Route path="/payment" element={<Payment />} />
         <Route path="/orders" element={<Orders />} />
         <Route path="/orders/:reference" element={<OrderDetails />} />
+        <Route path="/my-reservations" element={<MyReservations />} />
+        <Route
+          path="/my-reservations/:reference"
+          element={<ReservationDetails />}
+        />
         <Route path="/reservations" element={<Reservations />} />
         <Route path="/offers" element={<Offers />} />
         <Route path="/events" element={<Events />} />

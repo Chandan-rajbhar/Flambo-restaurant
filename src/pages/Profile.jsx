@@ -20,7 +20,8 @@ import { useCart } from '../hooks/useCart';
 
 const Profile = () => {
   const navigate = useNavigate();
-  const { user, orders, isAuthenticated, updateAvatar, signOut } = useAuth();
+  const { user, orders, reservations, isAuthenticated, updateAvatar, signOut } =
+    useAuth();
   const { itemCount } = useCart();
   const fileInputRef = useRef(null);
 
@@ -46,7 +47,8 @@ const Profile = () => {
     {
       label: 'Reservations',
       icon: CalendarDays,
-      onClick: () => navigate('/reservations'),
+      badge: reservations.length > 0 ? reservations.length : null,
+      onClick: () => navigate('/my-reservations'),
     },
     {
       label: 'Featured & Favorites',

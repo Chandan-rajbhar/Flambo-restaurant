@@ -14,6 +14,7 @@ const MORE_SUBPATHS = [
   '/more',
   '/profile',
   '/orders',
+  '/my-reservations',
   '/notifications',
   '/about',
   '/offers',

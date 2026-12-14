@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import {
   Calendar,
+  CheckCircle2,
   Clock,
-  ExternalLink,
   Mail,
   Phone,
   User,
@@ -16,11 +17,8 @@ import {
   SelectValue,
 } from '../components/ui/select';
 import { RESTAURANT_INFO } from '../data/restaurantData';
-import {
-  buildOpenTableUrl,
-  validateEmail,
-  validatePhone,
-} from '../utils/helpers';
+import { useAuth } from '../hooks/useAuth';
+import { validateEmail, validatePhone } from '../utils/helpers';
 
 const TIME_SLOTS = [
   '11:30',
@@ -47,19 +45,32 @@ const formatTimeLabel = (t24) => {
   return `${h12}:${mStr} ${suffix}`;
 };
 
+const formatDateLabel = (isoDate) => {
+  const [y, m, d] = isoDate.split('-').map(Number);
+  const dt = new Date(y, m - 1, d);
+  return dt.toLocaleDateString('en-US', {
+    weekday: 'short',
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+  });
+};
+
 const Reservations = () => {
+  const navigate = useNavigate();
+  const { user, addReservation } = useAuth();
   const [today] = useState(() => new Date().toISOString().split('T')[0]);
   const [form, setForm] = useState({
     date: today,
     time: '19:00',
     guests: '2',
-    name: '',
-    email: '',
-    phone: '',
+    name: user?.name || '',
+    email: user?.email || '',
+    phone: user?.phone || '',
     requests: '',
   });
   const [errors, setErrors] = useState({});
-  const [openedUrl, setOpenedUrl] = useState('');
+  const [confirmedRes, setConfirmedRes] = useState(null);
 
   const validate = () => {
     const next = {};
@@ -76,37 +87,103 @@ const Reservations = () => {
   const handleReserve = (e) => {
     e.preventDefault();
     if (!validate()) return;
-    const url = buildOpenTableUrl({
-      date: form.date,
-      time: form.time,
+
+    const reservation = {
+      reference: `RES-${Math.floor(100000 + Math.random() * 900000)}`,
+      date: formatDateLabel(form.date),
+      time: formatTimeLabel(form.time),
       guests: form.guests,
-    });
-    setOpenedUrl(url);
-    window.open(url, '_blank', 'noopener,noreferrer');
+      name: form.name.trim(),
+      email: form.email.trim(),
+      phone: form.phone.trim(),
+      requests: form.requests.trim(),
+      status: 'Confirmed',
+    };
+
+    addReservation(reservation);
+    setConfirmedRes(reservation);
   };
+
+  if (confirmedRes) {
+    return (
+      <div className="flex flex-col min-h-full pb-6 px-4 pt-5 space-y-4">
+        <div className="rounded-3xl bg-white border border-emerald-200 p-5 text-center shadow-[0_8px_24px_rgba(87,22,0,0.06)]">
+          <CheckCircle2 className="w-12 h-12 text-emerald-600 mx-auto" />
+          <h1 className="mt-3 font-display text-xl text-[#571600]">
+            Table Reserved
+          </h1>
+          <p className="mt-1 text-xs font-bold text-[#ed2433]">
+            Reservation #{confirmedRes.reference}
+          </p>
+          <p className="mt-1 text-xs text-[#6e5a4f]">
+            {confirmedRes.date} · {confirmedRes.time} · {confirmedRes.guests}{' '}
+            {Number(confirmedRes.guests) === 1 ? 'Guest' : 'Guests'}
+          </p>
+        </div>
+
+        <div className="rounded-2xl bg-white border border-[#ede4d8] p-4 space-y-1.5 text-xs text-[#5b483d] shadow-sm">
+          <p>
+            <span className="font-semibold text-[#571600]">Guest:</span>{' '}
+            {confirmedRes.name}
+          </p>
+          <p>
+            <span className="font-semibold text-[#571600]">Email:</span>{' '}
+            {confirmedRes.email}
+          </p>
+          <p>
+            <span className="font-semibold text-[#571600]">Phone:</span>{' '}
+            {confirmedRes.phone}
+          </p>
+          {confirmedRes.requests && (
+            <p>
+              <span className="font-semibold text-[#571600]">Requests:</span>{' '}
+              {confirmedRes.requests}
+            </p>
+          )}
+        </div>
+
+        <div className="space-y-2.5">
+          <button
+            type="button"
+            onClick={() => navigate('/my-reservations')}
+            className="w-full rounded-full bg-[#ed2433] hover:bg-[#d41e2c] py-3.5 text-xs font-bold text-white shadow-lg cursor-pointer"
+          >
+            View in My Profile
+          </button>
+          <button
+            type="button"
+            onClick={() => setConfirmedRes(null)}
+            className="w-full rounded-full bg-white border border-[#e7dccb] py-3 text-xs font-bold text-[#571600] cursor-pointer"
+          >
+            Book Another Table
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="flex flex-col min-h-full pb-6">
-      {/* Top Dining Image */}
-      <div className="relative h-36 w-full shrink-0">
+      {/* Top Dining Image (Full-Width Top, Bottom Corners Rounded, Subtle Blur) */}
+      <div className="relative h-40 w-full rounded-b-3xl shrink-0 overflow-hidden shadow-[0_6px_18px_rgba(87,22,0,0.08)]">
         <img
           src="/images/gallery-1.png"
           alt="Flambo Dining Room"
-          className="w-full h-full object-cover"
+          className="w-full h-full object-cover blur-[1.5px] scale-[1.03]"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#faf6f0] via-black/35 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/70 to-transparent" />
         <div className="absolute bottom-3 left-4 right-4">
-          <p className="text-[10px] uppercase tracking-[0.2em] text-white font-bold drop-shadow">
-            Powered by OpenTable
+          <p className="text-[10px] uppercase tracking-[0.2em] text-[#f5b041] font-bold">
+            Flambo Sarasota
           </p>
-          <h2 className="font-display text-lg text-white drop-shadow">
+          <h2 className="font-display text-lg text-white">
             Book Your Island Table
           </h2>
         </div>
       </div>
 
       {/* Reservation Form Card */}
-      <form onSubmit={handleReserve} className="px-4 -mt-1 space-y-3">
+      <form onSubmit={handleReserve} className="px-4 mt-3 space-y-3">
         <div className="rounded-3xl bg-white border border-[#ede4d8] text-[#2b1810] p-4 shadow-[0_10px_30px_rgba(87,22,0,0.08)] space-y-3">
           <div className="grid grid-cols-2 gap-2.5">
             <div>
@@ -240,36 +317,11 @@ const Reservations = () => {
 
           <button
             type="submit"
-            className="w-full flex items-center justify-center gap-2 rounded-full bg-[#ed2433] hover:bg-[#d41e2c] py-3 text-xs font-bold text-white shadow-lg active:scale-98 transition"
+            className="w-full flex items-center justify-center gap-2 rounded-full bg-[#ed2433] hover:bg-[#d41e2c] py-3 text-xs font-bold text-white shadow-lg active:scale-98 transition cursor-pointer"
           >
             <span>Reserve a Table</span>
-            <ExternalLink className="w-3.5 h-3.5" />
           </button>
-
-          <p className="text-[10px] text-center text-[#8c7a6e] leading-snug">
-            Live table availability and booking confirmation are handled
-            directly on OpenTable.
-          </p>
         </div>
-
-        {openedUrl && (
-          <div className="rounded-2xl bg-amber-50 border border-amber-200 p-3.5 text-xs text-[#571600] space-y-2">
-            <p className="font-bold text-[#ed2433]">Continue on OpenTable</p>
-            <p className="text-[11px] text-[#6e5a4f]">
-              Complete your reservation confirmation in the OpenTable window.
-              If it did not open, tap below:
-            </p>
-            <a
-              href={openedUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-[#ed2433] underline"
-            >
-              <span>Open Flambo on OpenTable</span>
-              <ExternalLink className="w-3.5 h-3.5" />
-            </a>
-          </div>
-        )}
 
         <div className="rounded-2xl bg-white border border-[#ede4d8] p-3.5 flex items-center justify-between shadow-sm">
           <div>

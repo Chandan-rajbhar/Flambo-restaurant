@@ -9,6 +9,7 @@ import React, {
 
 const AUTH_STORAGE_KEY = 'flambo_auth_user_v1';
 const ORDERS_STORAGE_KEY = 'flambo_orders_v1';
+const RESERVATIONS_STORAGE_KEY = 'flambo_reservations_v1';
 const AuthContext = createContext(null);
 
 const loadStoredUser = () => {
@@ -30,9 +31,20 @@ const loadStoredOrders = () => {
   }
 };
 
+const loadStoredReservations = () => {
+  try {
+    const raw = localStorage.getItem(RESERVATIONS_STORAGE_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+};
+
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(loadStoredUser);
   const [orders, setOrders] = useState(loadStoredOrders);
+  const [reservations, setReservations] = useState(loadStoredReservations);
 
   useEffect(() => {
     try {
@@ -54,8 +66,23 @@ export const AuthProvider = ({ children }) => {
     }
   }, [orders]);
 
+  useEffect(() => {
+    try {
+      localStorage.setItem(
+        RESERVATIONS_STORAGE_KEY,
+        JSON.stringify(reservations)
+      );
+    } catch {
+      // Ignore storage errors
+    }
+  }, [reservations]);
+
   const addOrder = useCallback((order) => {
     setOrders((prev) => [order, ...prev]);
+  }, []);
+
+  const addReservation = useCallback((reservation) => {
+    setReservations((prev) => [reservation, ...prev]);
   }, []);
 
   const signIn = useCallback(({ email, name }) => {
@@ -96,14 +123,26 @@ export const AuthProvider = ({ children }) => {
     () => ({
       user,
       orders,
+      reservations,
       isAuthenticated: Boolean(user),
       signIn,
       signUp,
       updateAvatar,
       signOut,
       addOrder,
+      addReservation,
     }),
-    [user, orders, signIn, signUp, updateAvatar, signOut, addOrder]
+    [
+      user,
+      orders,
+      reservations,
+      signIn,
+      signUp,
+      updateAvatar,
+      signOut,
+      addOrder,
+      addReservation,
+    ]
   );
 
   return React.createElement(AuthContext.Provider, { value }, children);
