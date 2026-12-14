@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import { CheckCircle2 } from 'lucide-react';
 import BottomNavigation from '../components/BottomNavigation';
 import Header from '../components/Header';
 import { useCart } from '../hooks/useCart';
@@ -47,11 +48,16 @@ const MobileLayout = ({ children, hideNav = false }) => {
             md:shadow-[0_24px_60px_rgba(23,23,23,0.22)]
           "
         >
-          {/* Toast feedback pill */}
+          {/* Red Toast Notification */}
           {toast && (
-            <div className="pointer-events-none absolute top-14 md:top-16 left-1/2 -translate-x-1/2 z-50 w-[86%] max-w-[320px]">
-              <div className="rounded-full bg-[#2b1810] px-4 py-2 text-center text-xs font-medium text-white shadow-xl animate-screen-in">
-                {toast}
+            <div
+              role="status"
+              aria-live="polite"
+              className="pointer-events-none absolute top-16 left-1/2 -translate-x-1/2 z-50 max-w-[86%]"
+            >
+              <div className="flex items-center justify-center gap-2 rounded-full bg-[#ed2433] px-4 py-2 text-center text-xs font-semibold text-white whitespace-nowrap shadow-[0_10px_25px_rgba(237,36,51,0.35)] animate-screen-in">
+                <CheckCircle2 className="w-4 h-4 shrink-0 text-white" />
+                <span>{toast}</span>
               </div>
             </div>
           )}

@@ -64,7 +64,7 @@ export const CartProvider = ({ children }) => {
           },
         ];
       });
-      showToast(`Added ${product.name} to order`);
+      showToast('Added to cart');
     },
     [showToast]
   );
