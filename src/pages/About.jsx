@@ -10,22 +10,15 @@ const About = () => {
   return (
     <div className="flex flex-col min-h-full pb-6">
       {/* Brand Banner */}
-      <div className="relative h-56 w-full shrink-0 overflow-hidden">
+      <div className="relative h-52 w-full shrink-0 overflow-hidden">
         <img
           src={story.image}
           alt="Flambo Trinidad and Tobago Cuisine"
           className="w-full h-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#faf6f0] via-black/35 to-black/15" />
-        <div className="absolute inset-x-0 bottom-4 px-5 text-center">
-          <div className="inline-block rounded-2xl bg-white/95 px-4 py-2 shadow-lg">
-            <img
-              src="/images/logo.png"
-              alt="Flambo"
-              className="h-9 w-auto mx-auto object-contain"
-            />
-          </div>
-          <p className="mt-2 text-[11px] uppercase tracking-[0.24em] text-[#571600] font-bold">
+        <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/75 to-transparent" />
+        <div className="absolute inset-x-0 bottom-3.5 px-5 text-center">
+          <p className="text-[11px] uppercase tracking-[0.24em] text-[#f5b041] font-bold drop-shadow">
             Trinidad &amp; Tobago Heritage
           </p>
         </div>
