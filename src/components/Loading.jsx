@@ -1,0 +1,43 @@
+import React from 'react';
+
+const Loading = ({ label = 'Loading...' }) => {
+  return (
+    <div className="flex flex-col items-center justify-center py-12 px-4 text-center">
+      <div className="w-8 h-8 rounded-full border-2 border-[#ede4d8] border-t-[#ed2433] animate-spin" />
+      <p className="mt-3 text-xs text-[#6e5a4f] tracking-wide">{label}</p>
+    </div>
+  );
+};
+
+export const ImageWithFallback = ({
+  src,
+  alt,
+  className = '',
+  lazy = true,
+}) => {
+  const [loaded, setLoaded] = React.useState(false);
+  const [error, setError] = React.useState(false);
+
+  return (
+    <div className={`relative overflow-hidden bg-[#f0e7da] ${className}`}>
+      {!loaded && !error && (
+        <div className="absolute inset-0 animate-pulse bg-gradient-to-br from-[#f3ebe0] to-[#e7dbc9]" />
+      )}
+      <img
+        src={error ? '/images/logo-icon.png' : src}
+        alt={alt}
+        loading={lazy ? 'lazy' : 'eager'}
+        onLoad={() => setLoaded(true)}
+        onError={() => {
+          setError(true);
+          setLoaded(true);
+        }}
+        className={`w-full h-full object-cover transition-opacity duration-300 ${
+          loaded ? 'opacity-100' : 'opacity-0'
+        }`}
+      />
+    </div>
+  );
+};
+
+export default Loading;

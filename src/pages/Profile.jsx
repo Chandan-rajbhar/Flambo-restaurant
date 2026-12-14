@@ -1,0 +1,228 @@
+import React, { useRef } from 'react';
+import { useNavigate } from 'react-router-dom';
+import {
+  Bell,
+  CalendarDays,
+  Camera,
+  ChevronRight,
+  Heart,
+  HelpCircle,
+  Info,
+  LogIn,
+  LogOut,
+  MapPin,
+  Phone,
+  ShoppingBag,
+  User,
+} from 'lucide-react';
+import { useAuth } from '../hooks/useAuth';
+import { useCart } from '../hooks/useCart';
+
+const Profile = () => {
+  const navigate = useNavigate();
+  const { user, orders, isAuthenticated, updateAvatar, signOut } = useAuth();
+  const { itemCount } = useCart();
+  const fileInputRef = useRef(null);
+
+  const handleAvatarChange = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === 'string') {
+        updateAvatar(reader.result);
+      }
+    };
+    reader.readAsDataURL(file);
+  };
+
+  const primaryItems = [
+    {
+      label: 'My Orders',
+      icon: ShoppingBag,
+      badge: orders.length > 0 ? orders.length : itemCount > 0 ? itemCount : null,
+      onClick: () => navigate('/orders'),
+    },
+    {
+      label: 'Reservations',
+      icon: CalendarDays,
+      onClick: () => navigate('/reservations'),
+    },
+    {
+      label: 'Featured & Favorites',
+      icon: Heart,
+      onClick: () => navigate('/offers'),
+    },
+    {
+      label: 'Restaurant Address',
+      icon: MapPin,
+      onClick: () => navigate('/contact'),
+    },
+    {
+      label: 'Specials & Alerts',
+      icon: Bell,
+      badge: 4,
+      onClick: () => navigate('/notifications'),
+    },
+  ];
+
+  const secondaryItems = [
+    {
+      label: 'About Flambo',
+      icon: Info,
+      onClick: () => navigate('/about'),
+    },
+    {
+      label: 'Contact Us',
+      icon: Phone,
+      onClick: () => navigate('/contact'),
+    },
+    {
+      label: 'Help & Support',
+      icon: HelpCircle,
+      onClick: () => navigate('/contact'),
+    },
+  ];
+
+  return (
+    <div className="flex flex-col min-h-full pb-6 px-4 pt-5 space-y-4">
+      {/* Avatar & Name Section */}
+      <div className="flex flex-col items-center text-center pt-1 pb-2">
+        <div className="relative">
+          <div className="w-24 h-24 rounded-full bg-white border-2 border-[#ed2433]/35 shadow-[0_8px_24px_rgba(87,22,0,0.1)] flex items-center justify-center overflow-hidden">
+            {user?.avatar ? (
+              <img
+                src={user.avatar}
+                alt={user.name}
+                className="w-full h-full object-cover"
+              />
+            ) : (
+              <User className="w-11 h-11 text-[#8c7a6e]" strokeWidth={1.6} />
+            )}
+          </div>
+
+          {isAuthenticated && (
+            <>
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept="image/*"
+                onChange={handleAvatarChange}
+                className="hidden"
+              />
+              <button
+                type="button"
+                onClick={() => fileInputRef.current?.click()}
+                aria-label="Upload profile photo"
+                className="absolute bottom-0 right-0 w-7 h-7 rounded-full bg-[#ed2433] text-white border-2 border-[#faf6f0] flex items-center justify-center shadow cursor-pointer active:scale-90 transition"
+              >
+                <Camera className="w-3.5 h-3.5" />
+              </button>
+            </>
+          )}
+        </div>
+
+        {isAuthenticated ? (
+          <>
+            <h1 className="mt-3 font-display text-xl text-[#571600]">
+              {user.name}
+            </h1>
+            <p className="text-xs text-[#6e5a4f]">{user.email}</p>
+          </>
+        ) : (
+          <>
+            <h1 className="mt-3 font-display text-xl text-[#571600]">
+              Flambo Guest
+            </h1>
+            <p className="text-xs text-[#6e5a4f] mt-0.5">
+              Sign in or create an account for a personalized experience
+            </p>
+            <div className="mt-3 flex items-center gap-2.5 w-full max-w-[260px]">
+              <button
+                type="button"
+                onClick={() => navigate('/login')}
+                className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-full bg-[#ed2433] py-2 text-xs font-bold text-white shadow active:scale-95 transition cursor-pointer"
+              >
+                <LogIn className="w-3.5 h-3.5" />
+                <span>Sign In</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => navigate('/signup')}
+                className="flex-1 rounded-full bg-white border border-[#e7dccb] py-2 text-xs font-bold text-[#571600] active:scale-95 transition cursor-pointer"
+              >
+                Sign Up
+              </button>
+            </div>
+          </>
+        )}
+      </div>
+
+      {/* Primary Profile Menu */}
+      <div className="rounded-2xl bg-white border border-[#ede4d8] divide-y divide-[#f3ece2] shadow-[0_6px_20px_rgba(87,22,0,0.05)] overflow-hidden">
+        {primaryItems.map((item) => {
+          const Icon = item.icon;
+          return (
+            <button
+              key={item.label}
+              type="button"
+              onClick={item.onClick}
+              className="w-full flex items-center gap-3 px-4 py-3 text-left hover:bg-[#fffaf3] active:bg-[#faf6f0] transition cursor-pointer"
+            >
+              <Icon className="w-4 h-4 text-[#ed2433] shrink-0" />
+              <span className="flex-1 text-xs font-semibold text-[#571600]">
+                {item.label}
+              </span>
+              {item.badge && (
+                <span className="min-w-[18px] h-[18px] px-1.5 rounded-full bg-[#ed2433] text-white text-[10px] font-bold flex items-center justify-center">
+                  {item.badge}
+                </span>
+              )}
+              <ChevronRight className="w-4 h-4 text-[#9c8a7e] shrink-0" />
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Secondary Support & Account Menu */}
+      <div className="rounded-2xl bg-white border border-[#ede4d8] divide-y divide-[#f3ece2] shadow-[0_6px_20px_rgba(87,22,0,0.05)] overflow-hidden">
+        {secondaryItems.map((item) => {
+          const Icon = item.icon;
+          return (
+            <button
+              key={item.label}
+              type="button"
+              onClick={item.onClick}
+              className="w-full flex items-center gap-3 px-4 py-3 text-left hover:bg-[#fffaf3] active:bg-[#faf6f0] transition cursor-pointer"
+            >
+              <Icon className="w-4 h-4 text-[#ed2433] shrink-0" />
+              <span className="flex-1 text-xs font-semibold text-[#571600]">
+                {item.label}
+              </span>
+              <ChevronRight className="w-4 h-4 text-[#9c8a7e] shrink-0" />
+            </button>
+          );
+        })}
+
+        {isAuthenticated && (
+          <button
+            type="button"
+            onClick={() => {
+              signOut();
+              navigate('/login');
+            }}
+            className="w-full flex items-center gap-3 px-4 py-3 text-left hover:bg-red-50 transition cursor-pointer"
+          >
+            <LogOut className="w-4 h-4 text-[#ed2433] shrink-0" />
+            <span className="flex-1 text-xs font-bold text-[#ed2433]">
+              Log Out
+            </span>
+            <ChevronRight className="w-4 h-4 text-[#ed2433]/60 shrink-0" />
+          </button>
+        )}
+      </div>
+    </div>
+  );
+};
+
+export default Profile;
