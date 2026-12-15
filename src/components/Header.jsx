@@ -1,9 +1,11 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Bell, User } from 'lucide-react';
+import { useAuth } from '../hooks/useAuth';
 
 const Header = () => {
   const navigate = useNavigate();
+  const { user } = useAuth();
 
   return (
     <header className="shrink-0 z-30 flex items-center justify-between px-5 h-14 pt-0.5 bg-white/95 backdrop-blur-md border-b border-[#ede4d8] shadow-[0_2px_10px_rgba(87,22,0,0.04)]">
@@ -37,9 +39,17 @@ const Header = () => {
           type="button"
           onClick={() => navigate('/profile')}
           aria-label="My Profile"
-          className="flex items-center justify-center w-8 h-8 rounded-full bg-[#faf6f0] hover:bg-[#f2e9dc] active:scale-95 transition border border-[#e7dccb] cursor-pointer"
+          className="flex items-center justify-center w-8 h-8 rounded-full bg-[#faf6f0] hover:bg-[#f2e9dc] active:scale-95 transition border border-[#e7dccb] overflow-hidden cursor-pointer"
         >
-          <User className="w-3.5 h-3.5 text-[#571600]" />
+          {user?.avatar ? (
+            <img
+              src={user.avatar}
+              alt={user.name || 'Profile'}
+              className="w-full h-full object-cover object-top"
+            />
+          ) : (
+            <User className="w-3.5 h-3.5 text-[#571600]" />
+          )}
         </button>
       </div>
     </header>

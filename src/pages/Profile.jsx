@@ -38,9 +38,30 @@ const Profile = () => {
     if (!file) return;
     const reader = new FileReader();
     reader.onload = () => {
-      if (typeof reader.result === 'string') {
-        updateAvatar(reader.result);
-      }
+      if (typeof reader.result !== 'string') return;
+      const img = new Image();
+      img.onload = () => {
+        const size = Math.min(img.width, img.height);
+        const sx = Math.max(0, (img.width - size) / 2);
+        // Bias crop toward top (~10%) on portraits so head and face are framed cleanly
+        const sy =
+          img.height > img.width
+            ? Math.max(0, (img.height - size) * 0.1)
+            : Math.max(0, (img.height - size) / 2);
+
+        const canvas = document.createElement('canvas');
+        canvas.width = 400;
+        canvas.height = 400;
+        const ctx = canvas.getContext('2d');
+        if (ctx) {
+          ctx.drawImage(img, sx, sy, size, size, 0, 0, 400, 400);
+          updateAvatar(canvas.toDataURL('image/jpeg', 0.9));
+        } else {
+          updateAvatar(reader.result);
+        }
+      };
+      img.onerror = () => updateAvatar(reader.result);
+      img.src = reader.result;
     };
     reader.readAsDataURL(file);
   };
@@ -122,6 +143,7 @@ const Profile = () => {
                 alt={user.name}
                 lazy={false}
                 className="w-full h-full"
+                imgClassName="object-top"
               />
             ) : (
               <User className="w-11 h-11 text-[#8c7a6e]" strokeWidth={1.6} />

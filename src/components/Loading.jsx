@@ -13,6 +13,7 @@ export const ImageWithFallback = ({
   src,
   alt,
   className = '',
+  imgClassName = '',
   lazy = true,
 }) => {
   const [loaded, setLoaded] = React.useState(false);
@@ -35,7 +36,7 @@ export const ImageWithFallback = ({
           setError(true);
           setLoaded(true);
         }}
-        className={`w-full h-full object-cover transition-opacity duration-300 ${
+        className={`w-full h-full object-cover transition-opacity duration-300 ${imgClassName} ${
           loaded ? 'opacity-100' : 'opacity-0'
         }`}
       />
