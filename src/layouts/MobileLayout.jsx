@@ -18,7 +18,7 @@ const MobileLayout = ({ children, hideNav = false }) => {
   }, [pathname]);
 
   return (
-    <div className="min-h-dvh w-full bg-[#faf6f0] md:bg-[radial-gradient(circle_at_top,#fff8ee_0%,#efe6d8_65%,#e4d7c5_100%)] md:py-5 md:px-4 md:flex md:items-center md:justify-center">
+    <div className="min-h-dvh w-full bg-[#faf6f0] md:bg-[#E8F0FE] md:py-5 md:px-4 md:flex md:items-center md:justify-center">
       {/* Outer Phone Frame Wrapper with Hardware Side Buttons */}
       <div className="relative w-full md:w-[396px] h-dvh md:h-[min(852px,calc(100dvh-2.5rem))]">
         {/* Left Side Hardware Buttons (Silent + Volume Up + Volume Down) */}
