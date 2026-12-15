@@ -308,7 +308,6 @@ const FlamboReels = ({
                 ref={videoRef}
                 key={activeVideo.id}
                 src={activeVideo.src}
-                poster={activeVideo.poster}
                 muted={muted}
                 autoPlay
                 loop
