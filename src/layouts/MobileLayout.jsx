@@ -83,6 +83,9 @@ const MobileLayout = ({ children, hideNav = false }) => {
 
           {/* Floating Pill Bottom Navigation Footer */}
           {!hideNav && <BottomNavigation />}
+
+          {/* In-App Modal / Video Player Portal Root */}
+          <div id="flambo-app-overlay" />
         </div>
       </div>
     </div>

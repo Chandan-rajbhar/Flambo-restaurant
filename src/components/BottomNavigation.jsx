@@ -20,6 +20,7 @@ const MORE_SUBPATHS = [
   '/offers',
   '/events',
   '/gallery',
+  '/videos',
   '/contact',
   '/hours',
 ];

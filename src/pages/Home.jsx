@@ -10,6 +10,7 @@ import {
   UtensilsCrossed,
 } from 'lucide-react';
 import FoodCard from '../components/FoodCard';
+import FlamboReels from '../components/FlamboReels';
 import ErrorRetry from '../components/ErrorRetry';
 import { ImageWithFallback } from '../components/Loading';
 import {
@@ -138,6 +139,74 @@ const Home = () => {
         <div className="grid grid-cols-2 gap-3">
           {featuredDishes.map((dish) => (
             <FoodCard key={dish.id} item={dish} variant="grid" />
+          ))}
+        </div>
+      </section>
+
+      {/* C2. Flambo Kitchen Reels (Videos) */}
+      <FlamboReels videos={restaurantInfo.videos} />
+
+      {/* C3. Chef's Visual Spotlight (Uploaded Photos) */}
+      <section className="px-4 mt-6">
+        <div className="flex items-center justify-between mb-3">
+          <div>
+            <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#ed2433]">
+              Fresh Off The Flame
+            </p>
+            <h2 className="font-display text-lg text-[#571600] leading-tight mt-0.5">
+              Chef&apos;s Spotlight
+            </h2>
+          </div>
+          <button
+            type="button"
+            onClick={() => navigate('/gallery')}
+            className="flex items-center gap-1 text-xs font-bold text-[#ed2433] hover:underline cursor-pointer"
+          >
+            <span>Gallery</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </button>
+        </div>
+
+        <div className="grid grid-cols-2 gap-3">
+          {[
+            {
+              src: '/images/flambo-roast-chicken.jpg',
+              title: 'Citrus Glazed Roast Chicken',
+              tag: 'Flame Roasted',
+              route: '/menu?category=Entrees',
+            },
+            {
+              src: '/images/flambo-lamb-shank.jpg',
+              title: 'Slow-Braised Lamb Shank',
+              tag: 'House Favorite',
+              route: '/menu?category=Entrees',
+            },
+          ].map((spotlight) => (
+            <button
+              key={spotlight.title}
+              type="button"
+              onClick={() => navigate(spotlight.route)}
+              className="group relative h-48 rounded-2xl overflow-hidden border border-[#ede4d8] shadow-[0_8px_22px_rgba(87,22,0,0.1)] text-left active:scale-95 transition cursor-pointer"
+            >
+              <ImageWithFallback
+                src={spotlight.src}
+                alt={spotlight.title}
+                className="absolute inset-0 w-full h-full group-hover:scale-105 transition-transform duration-300"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
+              <span className="absolute top-2 left-2 rounded-full bg-[#ed2433] px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-white shadow">
+                {spotlight.tag}
+              </span>
+              <div className="relative h-full flex flex-col justify-end p-3">
+                <p className="font-display text-sm leading-snug text-white drop-shadow">
+                  {spotlight.title}
+                </p>
+                <span className="mt-1 inline-flex items-center gap-1 text-[10px] font-bold text-[#f5b041]">
+                  <span>Order Now</span>
+                  <ArrowRight className="w-3 h-3" />
+                </span>
+              </div>
+            </button>
           ))}
         </div>
       </section>

@@ -21,6 +21,7 @@ import Reservations from './pages/Reservations';
 import Offers from './pages/Offers';
 import Events from './pages/Events';
 import Gallery from './pages/Gallery';
+import Videos from './pages/Videos';
 import About from './pages/About';
 import Contact from './pages/Contact';
 import Hours from './pages/Hours';
@@ -77,6 +78,7 @@ const AppRoutes = () => {
         <Route path="/offers" element={<Offers />} />
         <Route path="/events" element={<Events />} />
         <Route path="/gallery" element={<Gallery />} />
+        <Route path="/videos" element={<Videos />} />
         <Route path="/about" element={<About />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/hours" element={<Hours />} />
