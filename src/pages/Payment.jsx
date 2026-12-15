@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import {
+  ArrowLeft,
   CheckCircle2,
   CreditCard,
   Lock,
@@ -200,7 +201,17 @@ const Payment = () => {
   return (
     <div className="flex flex-col min-h-full pb-6 px-4 pt-3.5 space-y-4">
       <div className="flex items-center justify-between">
-        <h1 className="font-display text-lg text-[#571600]">Payment</h1>
+        <div className="flex items-center gap-2.5">
+          <button
+            type="button"
+            onClick={() => navigate(-1)}
+            aria-label="Go back"
+            className="w-8 h-8 rounded-full bg-white border border-[#e7dccb] flex items-center justify-center text-[#571600] active:scale-95 transition cursor-pointer"
+          >
+            <ArrowLeft className="w-4 h-4" />
+          </button>
+          <h1 className="font-display text-lg text-[#571600]">Payment</h1>
+        </div>
         <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 border border-amber-200 px-2.5 py-0.5 text-[10px] font-bold text-amber-800">
           <ShieldCheck className="w-3 h-3" />
           <span>Static Preview</span>

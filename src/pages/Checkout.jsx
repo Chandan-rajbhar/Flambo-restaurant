@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { ShoppingBag } from 'lucide-react';
+import { ArrowLeft, ShoppingBag } from 'lucide-react';
 import { useCart } from '../hooks/useCart';
 import { useAuth } from '../hooks/useAuth';
 import {
@@ -75,7 +75,15 @@ const Checkout = () => {
 
   return (
     <div className="flex flex-col min-h-full pb-6">
-      <div className="px-4 pt-3">
+      <div className="px-4 pt-3 flex items-center gap-2.5">
+        <button
+          type="button"
+          onClick={() => navigate(-1)}
+          aria-label="Go back"
+          className="w-8 h-8 rounded-full bg-white border border-[#e7dccb] flex items-center justify-center text-[#571600] active:scale-95 transition cursor-pointer"
+        >
+          <ArrowLeft className="w-4 h-4" />
+        </button>
         <h1 className="font-display text-lg text-[#571600]">Checkout</h1>
       </div>
 
