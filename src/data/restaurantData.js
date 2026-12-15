@@ -201,14 +201,14 @@ export const RESTAURANT_INFO = {
     {
       id: 'v8',
       src: '/videos/reel-8.mp4',
-      title: 'Slow-Braised Island Mutton',
+      title: 'Fresh Island Juices',
       tag: 'Chef Special',
       poster: '/images/flambo-lamb-shank.jpg',
     },
     {
       id: 'v10',
       src: '/videos/reel-10.mp4',
-      title: 'Fresh Island Juices',
+      title: 'Slow-Braised Island Mutton',
       tag: 'Bar',
       poster: '/images/orange-crush.jpg',
     },
