@@ -165,7 +165,7 @@ const FoodDetails = () => {
               className="w-full flex items-center justify-center gap-2 rounded-full bg-[#571600] hover:bg-[#431100] py-3.5 px-6 text-sm font-bold text-white shadow-md active:scale-98 transition cursor-pointer"
             >
               <CreditCard className="w-4 h-4" />
-              <span>Proceed to Payment</span>
+              <span>Proceed to Checkout</span>
             </button>
           </div>
         </div>
