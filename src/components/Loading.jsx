@@ -21,7 +21,10 @@ export const ImageWithFallback = ({
   return (
     <div className={`relative overflow-hidden bg-[#f0e7da] ${className}`}>
       {!loaded && !error && (
-        <div className="absolute inset-0 animate-pulse bg-gradient-to-br from-[#f3ebe0] to-[#e7dbc9]" />
+        <div
+          aria-hidden="true"
+          className="skeleton absolute inset-0 w-full h-full rounded-none"
+        />
       )}
       <img
         src={error ? '/images/logo-icon.png' : src}

@@ -8,6 +8,9 @@ import {
   ShoppingBag,
   UtensilsCrossed,
 } from 'lucide-react';
+import ErrorRetry from '../components/ErrorRetry';
+import { SkeletonList } from '../components/skeletons';
+import { useAsyncResource } from '../hooks/useAsyncResource';
 import { useAuth } from '../hooks/useAuth';
 import { formatCurrency } from '../utils/helpers';
 import { downloadOrderPdf } from '../utils/pdfReceipt';
@@ -16,6 +19,10 @@ const Orders = () => {
   const navigate = useNavigate();
   const { orders } = useAuth();
   const [downloadingRef, setDownloadingRef] = useState(null);
+  const { isLoading, error, retry } = useAsyncResource(
+    'orders-history',
+    () => orders
+  );
 
   const handleDownloadPdf = async (order) => {
     setDownloadingRef(order.reference);
@@ -40,14 +47,24 @@ const Orders = () => {
           </button>
           <h1 className="font-display text-lg text-[#571600]">My Orders</h1>
         </div>
-        {orders.length > 0 && (
+        {!isLoading && orders.length > 0 && (
           <span className="rounded-full bg-[#ed2433]/10 px-2.5 py-0.5 text-[10px] font-bold text-[#ed2433]">
             {orders.length} {orders.length === 1 ? 'Order' : 'Orders'}
           </span>
         )}
       </div>
 
-      {orders.length === 0 ? (
+      {isLoading ? (
+        <div aria-busy="true">
+          <SkeletonList type="order" count={3} />
+        </div>
+      ) : error ? (
+        <ErrorRetry
+          title="Unable to load orders"
+          message={error}
+          onRetry={retry}
+        />
+      ) : orders.length === 0 ? (
         <div className="flex-1 flex flex-col items-center justify-center text-center py-12 px-4">
           <div className="w-14 h-14 rounded-full bg-white border border-[#ede4d8] shadow-xs flex items-center justify-center">
             <ShoppingBag className="w-6 h-6 text-[#ed2433]" />

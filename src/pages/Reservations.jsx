@@ -10,7 +10,11 @@ import {
   User,
   Users,
 } from 'lucide-react';
+import ErrorRetry from '../components/ErrorRetry';
+import { ImageWithFallback } from '../components/Loading';
+import { SkeletonCard, SkeletonList } from '../components/skeletons';
 import { RESTAURANT_INFO } from '../data/restaurantData';
+import { useAsyncResource } from '../hooks/useAsyncResource';
 import { useAuth } from '../hooks/useAuth';
 import { validateEmail, validatePhone } from '../utils/helpers';
 
@@ -59,6 +63,16 @@ const Reservations = () => {
   const [selectedPrefs, setSelectedPrefs] = useState([]);
   const [errors, setErrors] = useState({});
   const [confirmedRes, setConfirmedRes] = useState(null);
+  const {
+    data: slotData,
+    isLoading: isLoadingSlots,
+    error: slotsError,
+    retry: retrySlots,
+  } = useAsyncResource('reservation-slots', () => ({
+    guestOptions: GUEST_OPTIONS,
+    timeSlots: TIME_SLOTS,
+    prefChips: PREF_CHIPS,
+  }));
 
   const togglePref = (prefValue) => {
     setSelectedPrefs((prev) => {
@@ -161,6 +175,53 @@ const Reservations = () => {
     );
   }
 
+  if (isLoadingSlots) {
+    return (
+      <div
+        aria-busy="true"
+        className="flex flex-col min-h-full px-4 pt-3.5 pb-8 space-y-5"
+      >
+        <div className="rounded-2xl overflow-hidden border border-[#ede4d8] bg-white shadow-[0_4px_16px_rgba(87,22,0,0.06)]">
+          <div className="skeleton w-full h-40 rounded-none" />
+          <div className="p-4 flex items-center justify-between gap-3">
+            <div className="space-y-1.5 flex-1">
+              <div className="skeleton h-3 w-24 rounded" />
+              <div className="skeleton h-5 w-44 rounded" />
+            </div>
+            <div className="skeleton h-5 w-16 rounded-full" />
+          </div>
+        </div>
+
+        <div className="rounded-2xl bg-white border border-[#ede4d8] p-4 space-y-4 shadow-[0_4px_14px_rgba(87,22,0,0.04)]">
+          <div className="skeleton h-4 w-32 rounded" />
+          <div className="grid grid-cols-6 gap-2">
+            {[0, 1, 2, 3, 4, 5].map((idx) => (
+              <div key={idx} className="skeleton h-10 w-full rounded-xl" />
+            ))}
+          </div>
+          <div className="skeleton h-4 w-24 rounded" />
+          <div className="skeleton h-9 w-full rounded-xl" />
+          <div className="skeleton h-4 w-24 rounded" />
+          <SkeletonList type="time-slots" count={6} />
+        </div>
+
+        <SkeletonCard variant="info" />
+      </div>
+    );
+  }
+
+  if (slotsError || !slotData) {
+    return (
+      <div className="px-4 py-8">
+        <ErrorRetry
+          title="Unable to load reservations"
+          message={slotsError || 'Could not load available dates and times.'}
+          onRetry={retrySlots}
+        />
+      </div>
+    );
+  }
+
   return (
     <div className="flex flex-col min-h-full px-4 pt-3.5 pb-8 space-y-5">
       {/* Hero Banner Card */}
@@ -168,10 +229,11 @@ const Reservations = () => {
         aria-label="Flambo Sarasota reservation header"
         className="rounded-2xl overflow-hidden border border-[#ede4d8] shadow-[0_4px_16px_rgba(87,22,0,0.06)]"
       >
-        <img
+        <ImageWithFallback
           src="/images/gallery-1.png"
           alt="Flambo Sarasota evening storefront and patio"
-          className="w-full h-40 object-cover"
+          lazy={false}
+          className="w-full h-40"
         />
         <div className="bg-[#3e2c2b] px-4 py-3 flex items-center justify-between gap-3">
           <div>

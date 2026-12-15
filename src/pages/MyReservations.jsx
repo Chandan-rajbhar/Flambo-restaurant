@@ -8,6 +8,9 @@ import {
   Eye,
   Users,
 } from 'lucide-react';
+import ErrorRetry from '../components/ErrorRetry';
+import { SkeletonList } from '../components/skeletons';
+import { useAsyncResource } from '../hooks/useAsyncResource';
 import { useAuth } from '../hooks/useAuth';
 import { downloadReservationPdf } from '../utils/pdfReceipt';
 
@@ -15,6 +18,10 @@ const MyReservations = () => {
   const navigate = useNavigate();
   const { reservations } = useAuth();
   const [downloadingRef, setDownloadingRef] = useState(null);
+  const { isLoading, error, retry } = useAsyncResource(
+    'my-reservations',
+    () => reservations
+  );
 
   const handleDownloadPdf = async (reservation) => {
     setDownloadingRef(reservation.reference);
@@ -41,7 +48,7 @@ const MyReservations = () => {
             My Reservations
           </h1>
         </div>
-        {reservations.length > 0 && (
+        {!isLoading && reservations.length > 0 && (
           <span className="rounded-full bg-[#ed2433]/10 px-2.5 py-0.5 text-[10px] font-bold text-[#ed2433]">
             {reservations.length}{' '}
             {reservations.length === 1 ? 'Booking' : 'Bookings'}
@@ -49,7 +56,17 @@ const MyReservations = () => {
         )}
       </div>
 
-      {reservations.length === 0 ? (
+      {isLoading ? (
+        <div aria-busy="true">
+          <SkeletonList type="reservation" count={3} />
+        </div>
+      ) : error ? (
+        <ErrorRetry
+          title="Unable to load reservations"
+          message={error}
+          onRetry={retry}
+        />
+      ) : reservations.length === 0 ? (
         <div className="flex-1 flex flex-col items-center justify-center text-center py-12 px-4">
           <div className="w-14 h-14 rounded-full bg-white border border-[#ede4d8] shadow-xs flex items-center justify-center">
             <CalendarDays className="w-6 h-6 text-[#ed2433]" />

@@ -11,12 +11,36 @@ import {
   Phone,
   User,
 } from 'lucide-react';
+import ErrorRetry from '../components/ErrorRetry';
+import { ImageWithFallback } from '../components/Loading';
+import { SkeletonProfile } from '../components/skeletons';
 import { RESTAURANT_INFO } from '../data/restaurantData';
+import { useAsyncResource } from '../hooks/useAsyncResource';
 import { useAuth } from '../hooks/useAuth';
 
 const More = () => {
   const navigate = useNavigate();
   const { isAuthenticated, user } = useAuth();
+  const { data, isLoading, error, retry } = useAsyncResource(
+    'more-data',
+    () => RESTAURANT_INFO
+  );
+
+  if (isLoading) {
+    return <SkeletonProfile variant="more" />;
+  }
+
+  if (error || !data) {
+    return (
+      <div className="px-4 py-8">
+        <ErrorRetry
+          title="Unable to load page"
+          message={error || 'Could not load restaurant details.'}
+          onRetry={retry}
+        />
+      </div>
+    );
+  }
 
   return (
     <div className="flex flex-col min-h-full px-4 pt-4 pb-8 space-y-6">
@@ -72,10 +96,10 @@ const More = () => {
           onClick={() => navigate('/offers')}
           className="w-full text-left block rounded-2xl bg-white border border-[#ede4d8] overflow-hidden shadow-[0_4px_16px_rgba(87,22,0,0.05)] hover:bg-[#fffaf3] active:scale-[0.99] transition cursor-pointer"
         >
-          <img
+          <ImageWithFallback
             src="/images/special-offers-hero.jpg"
             alt="Tropical rum punch cocktail alongside golden Trinidadian doubles"
-            className="w-full h-40 object-cover"
+            className="w-full h-40"
           />
           <div className="p-4 flex items-center justify-between gap-3">
             <div className="min-w-0 space-y-1">

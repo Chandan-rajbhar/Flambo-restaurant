@@ -24,7 +24,7 @@ const MORE_SUBPATHS = [
   '/hours',
 ];
 
-const BottomNavigation = () => {
+const BottomNavigation = ({ loading = false }) => {
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const { itemCount } = useCart();
@@ -72,7 +72,18 @@ const BottomNavigation = () => {
       className="shrink-0 z-30 px-4 pt-1.5 bg-gradient-to-t from-[#faf6f0] via-[#faf6f0]/95 to-transparent"
     >
       <div className="grid grid-cols-5 items-center gap-1 max-w-md mx-auto bg-white/95 backdrop-blur-md rounded-full border border-[#ede4d8] shadow-[0_7px_22px_rgba(87,22,0,0.09)] px-3 py-1.5">
-        {navItems.map((item) => {
+        {loading
+          ? [0, 1, 2, 3, 4].map((idx) => (
+              <div
+                key={idx}
+                aria-hidden="true"
+                className="flex flex-col items-center justify-center gap-1 py-1 px-1"
+              >
+                <div className="skeleton w-5 h-5 rounded-full" />
+                <div className="skeleton w-8 h-2.5 rounded-full" />
+              </div>
+            ))
+          : navItems.map((item) => {
           const Icon = item.icon;
           return (
             <motion.button

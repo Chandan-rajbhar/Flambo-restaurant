@@ -15,6 +15,10 @@ import {
   ShoppingBag,
   User,
 } from 'lucide-react';
+import ErrorRetry from '../components/ErrorRetry';
+import { ImageWithFallback } from '../components/Loading';
+import { SkeletonProfile } from '../components/skeletons';
+import { useAsyncResource } from '../hooks/useAsyncResource';
 import { useAuth } from '../hooks/useAuth';
 import { useCart } from '../hooks/useCart';
 
@@ -24,6 +28,10 @@ const Profile = () => {
     useAuth();
   const { itemCount } = useCart();
   const fileInputRef = useRef(null);
+  const { isLoading, error, retry } = useAsyncResource(
+    'profile-data',
+    () => ({ user, ordersCount: orders.length, reservationsCount: reservations.length })
+  );
 
   const handleAvatarChange = (e) => {
     const file = e.target.files?.[0];
@@ -86,6 +94,22 @@ const Profile = () => {
     },
   ];
 
+  if (isLoading) {
+    return <SkeletonProfile variant="profile" />;
+  }
+
+  if (error) {
+    return (
+      <div className="px-4 py-8">
+        <ErrorRetry
+          title="Unable to load profile"
+          message={error}
+          onRetry={retry}
+        />
+      </div>
+    );
+  }
+
   return (
     <div className="flex flex-col min-h-full pb-6 px-4 pt-5 space-y-4">
       {/* Avatar & Name Section */}
@@ -93,10 +117,11 @@ const Profile = () => {
         <div className="relative">
           <div className="w-24 h-24 rounded-full bg-white border-2 border-[#ed2433]/35 shadow-[0_8px_24px_rgba(87,22,0,0.1)] flex items-center justify-center overflow-hidden">
             {user?.avatar ? (
-              <img
+              <ImageWithFallback
                 src={user.avatar}
                 alt={user.name}
-                className="w-full h-full object-cover"
+                lazy={false}
+                className="w-full h-full"
               />
             ) : (
               <User className="w-11 h-11 text-[#8c7a6e]" strokeWidth={1.6} />

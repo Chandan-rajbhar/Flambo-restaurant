@@ -10,23 +10,83 @@ import {
   UtensilsCrossed,
 } from 'lucide-react';
 import FoodCard from '../components/FoodCard';
+import ErrorRetry from '../components/ErrorRetry';
+import { ImageWithFallback } from '../components/Loading';
+import {
+  SkeletonCard,
+  SkeletonHero,
+  SkeletonList,
+  SkeletonSection,
+} from '../components/skeletons';
 import { MENU_ITEMS } from '../data/menuData';
 import { RESTAURANT_INFO } from '../data/restaurantData';
 import { OFFERS_DATA } from '../data/offersData';
+import { useAsyncResource } from '../hooks/useAsyncResource';
+
+const fetchHomeData = () => ({
+  featuredDishes: MENU_ITEMS.filter((item) => item.featured).slice(0, 4),
+  promo: OFFERS_DATA.featuredPromo,
+  restaurantInfo: RESTAURANT_INFO,
+});
 
 const Home = () => {
   const navigate = useNavigate();
-  const featuredDishes = MENU_ITEMS.filter((item) => item.featured).slice(0, 4);
-  const promo = OFFERS_DATA.featuredPromo;
+  const { data, isLoading, error, retry } = useAsyncResource(
+    'home-data',
+    fetchHomeData
+  );
+
+  if (isLoading) {
+    return (
+      <div className="flex flex-col pb-6" aria-busy="true">
+        <SkeletonHero />
+
+        <SkeletonSection showAction>
+          <SkeletonList type="food-grid" count={4} />
+        </SkeletonSection>
+
+        <section className="px-4 mt-6">
+          <SkeletonCard variant="promo" />
+        </section>
+
+        <SkeletonSection>
+          <div className="grid grid-cols-3 gap-2.5">
+            {[0, 1, 2].map((idx) => (
+              <div key={idx} className="skeleton h-28 w-full rounded-2xl" />
+            ))}
+          </div>
+        </SkeletonSection>
+
+        <section className="px-4 mt-6">
+          <SkeletonCard variant="info" />
+        </section>
+      </div>
+    );
+  }
+
+  if (error || !data) {
+    return (
+      <div className="px-4 py-8">
+        <ErrorRetry
+          title="Unable to load Flambo"
+          message={error || 'Could not load restaurant highlights.'}
+          onRetry={retry}
+        />
+      </div>
+    );
+  }
+
+  const { featuredDishes, promo, restaurantInfo } = data;
 
   return (
     <div className="flex flex-col pb-6">
       {/* Hero Section */}
       <section className="relative mx-4 mt-3 rounded-3xl overflow-hidden border border-[#ede4d8] shadow-[0_12px_30px_rgba(87,22,0,0.14)]">
-        <img
+        <ImageWithFallback
           src="/images/hero-slider.jpg"
           alt="Flambo Island Cuisine & Bar"
-          className="w-full h-44 object-cover"
+          lazy={false}
+          className="w-full h-44"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#220c05]/92 via-[#220c05]/45 to-black/15" />
 
@@ -35,7 +95,7 @@ const Home = () => {
             Island Cuisine &amp; Bar
           </span>
           <h2 className="mt-1.5 font-display text-[18px] leading-tight text-white drop-shadow">
-            {RESTAURANT_INFO.tagline}
+            {restaurantInfo.tagline}
           </h2>
 
           <div className="mt-2.5 flex items-center gap-2">
@@ -92,11 +152,10 @@ const Home = () => {
           className="relative rounded-2xl overflow-hidden border border-[#f5d0a9] bg-gradient-to-r from-[#fff5ea] via-[#fffaf3] to-white p-4 shadow-[0_6px_20px_rgba(87,22,0,0.06)] active:scale-[0.99] transition cursor-pointer"
         >
           <div className="flex items-center gap-3.5">
-            <img
+            <ImageWithFallback
               src={promo.image}
               alt={promo.title}
-              loading="lazy"
-              className="w-20 h-20 rounded-xl object-cover shrink-0 border border-[#ede4d8]"
+              className="w-20 h-20 rounded-xl shrink-0 border border-[#ede4d8]"
             />
             <div className="flex-1 min-w-0">
               <div className="inline-flex items-center gap-1 rounded-full bg-[#ed2433]/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#ed2433]">
@@ -121,18 +180,17 @@ const Home = () => {
           The Flambo Experience
         </h2>
         <div className="grid grid-cols-3 gap-2.5">
-          {RESTAURANT_INFO.experiences.map((exp) => (
+          {restaurantInfo.experiences.map((exp) => (
             <button
               key={exp.id}
               type="button"
               onClick={() => navigate(exp.route)}
               className="group relative h-28 rounded-2xl overflow-hidden border border-[#ede4d8] shadow-[0_4px_14px_rgba(87,22,0,0.08)] text-left active:scale-95 transition"
             >
-              <img
+              <ImageWithFallback
                 src={exp.image}
                 alt={exp.title}
-                loading="lazy"
-                className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                className="absolute inset-0 w-full h-full group-hover:scale-105 transition-transform duration-300"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
               <div className="relative h-full flex flex-col justify-end p-2.5">
@@ -155,7 +213,7 @@ const Home = () => {
             Trinidad &amp; Tobago Roots
           </h2>
           <p className="mt-1.5 text-xs text-[#5b483d] leading-relaxed">
-            {RESTAURANT_INFO.story.shortIntro}
+            {restaurantInfo.story.shortIntro}
           </p>
           <button
             type="button"
@@ -175,15 +233,15 @@ const Home = () => {
 
           <div className="flex items-start gap-2.5 text-xs text-[#4a3930]">
             <MapPin className="w-4 h-4 text-[#ed2433] shrink-0 mt-0.5" />
-            <span>{RESTAURANT_INFO.address.full}</span>
+            <span>{restaurantInfo.address.full}</span>
           </div>
 
           <a
-            href={RESTAURANT_INFO.phoneHref}
+            href={restaurantInfo.phoneHref}
             className="flex items-center gap-2.5 text-xs font-semibold text-[#571600] hover:text-[#ed2433]"
           >
             <Phone className="w-4 h-4 text-[#ed2433] shrink-0" />
-            <span>{RESTAURANT_INFO.phone}</span>
+            <span>{restaurantInfo.phone}</span>
           </a>
 
           <div className="flex items-start gap-2.5 text-xs text-[#5b483d]">

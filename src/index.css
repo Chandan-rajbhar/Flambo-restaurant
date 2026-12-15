@@ -1,4 +1,7 @@
 @import "tailwindcss";
+@plugin "daisyui" {
+  themes: light --default;
+}
 
 @layer base {
   :root {
@@ -8,6 +11,10 @@
     --flambo-bg: #faf6f0;
     --flambo-surface: #ffffff;
     --flambo-border: #ede4d8;
+    --color-base-100: #faf6f0;
+    --color-base-200: #f3ebe0;
+    --color-base-300: #e7dccb;
+    --color-base-content: #2b1810;
   }
 
   html,
