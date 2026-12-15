@@ -149,22 +149,22 @@ const FoodDetails = () => {
             </div>
           </div>
 
-          <div className="space-y-2.5">
+          <div className="flex items-center gap-2.5">
             <button
               type="button"
               onClick={handleAddToCart}
-              className="w-full flex items-center justify-center gap-2 rounded-full bg-[#ed2433] hover:bg-[#d41e2c] py-3.5 px-6 text-sm font-bold text-white shadow-lg shadow-[#ed2433]/25 active:scale-98 transition cursor-pointer"
+              className="flex-1 flex items-center justify-center gap-1.5 rounded-full bg-[#ed2433] hover:bg-[#d41e2c] py-2.5 px-3 text-[11px] sm:text-xs font-bold text-white shadow-md shadow-[#ed2433]/25 active:scale-95 transition cursor-pointer whitespace-nowrap"
             >
-              <ShoppingBag className="w-4 h-4" />
+              <ShoppingBag className="w-3.5 h-3.5 shrink-0" />
               <span>Add to Cart</span>
             </button>
 
             <button
               type="button"
               onClick={handleProceedToPayment}
-              className="w-full flex items-center justify-center gap-2 rounded-full bg-[#571600] hover:bg-[#431100] py-3.5 px-6 text-sm font-bold text-white shadow-md active:scale-98 transition cursor-pointer"
+              className="flex-1 flex items-center justify-center gap-1.5 rounded-full bg-[#571600] hover:bg-[#431100] py-2.5 px-3 text-[11px] sm:text-xs font-bold text-white shadow-md active:scale-95 transition cursor-pointer whitespace-nowrap"
             >
-              <CreditCard className="w-4 h-4" />
+              <CreditCard className="w-3.5 h-3.5 shrink-0" />
               <span>Proceed to Checkout</span>
             </button>
           </div>
