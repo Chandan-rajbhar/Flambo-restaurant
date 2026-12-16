@@ -173,13 +173,13 @@ const Home = () => {
               src: '/images/flambo-roast-chicken.jpg',
               title: 'Citrus Glazed Roast Chicken',
               tag: 'Flame Roasted',
-              route: '/menu?category=Entrees',
+              route: '/gallery',
             },
             {
               src: '/images/flambo-lamb-shank.jpg',
               title: 'Slow-Braised Lamb Shank',
               tag: 'House Favorite',
-              route: '/menu?category=Entrees',
+              route: '/gallery',
             },
           ].map((spotlight) => (
             <button
